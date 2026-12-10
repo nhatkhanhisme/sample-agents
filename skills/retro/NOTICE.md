@@ -1,0 +1,1 @@
+Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/retro` (MIT, see `LICENSE` in this folder). Local changes: step 1 keeps an earlier upstream wording; new step 4 saves findings to `docs/retros/`, and the old step 4 became step 5. `agents/openai.yaml` is unchanged.

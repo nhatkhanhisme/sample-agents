@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Git pre-commit hook: run the repo's verify command before every commit.
+# Enable once per clone: git config core.hooksPath githooks
+root=$(git rev-parse --show-toplevel) || exit 1
+# Keep git's hook-time env (index, dir) out of the tests' temp repos.
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE
+if ! "$root/tests/run-all.sh"; then
+  echo "pre-commit: tests/run-all.sh failed; commit aborted." >&2
+  exit 1
+fi

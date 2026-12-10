@@ -1,0 +1,19 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Claude Code local (per-user) settings
+.claude/settings.local.json
+
+# Local data
+data/
+*.db
+*.sqlite
+.gitnexus/
+
+# OS
+.DS_Store
+
+# Playwright MCP snapshots
+.playwright-mcp/
