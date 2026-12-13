@@ -89,7 +89,7 @@ The scripts in `hooks/` are meant to be the live global hooks, with `~/.claude/h
 ## Global rules and agents
 
 - **`~/.claude/CLAUDE.md` execution limits:** bug fix ≤ 50 changed lines, one fix = one commit; feature ≤ 300 lines per session; files ≤ 500 lines; ask before exceeding a limit.
-- **`~/.claude/agents/sonnet-reviewer.md`:** a read-only reviewer on Sonnet. It reviews a plan or diff for correctness, security and scope, and returns findings ranked by severity with a verdict (`ship | fix first | rethink`).
+- **Review:** `superpowers:requesting-code-review` reviews a committed plan, doc or diff, and the built-in `/code-review` reviews code. This harness ships no custom review agent.
   - Its tools are limited to `Read, Grep, Glob`. It doesn't use `permissionMode: plan`, because Claude Code ignores that setting when the parent session runs in auto, acceptEdits or bypass mode.
   - Pass it the original request and the diff or plan.
   - A new agent file is picked up later in a running session; use `claude -p` to test it immediately.
@@ -129,7 +129,7 @@ OAuth servers show "Needs authentication" until you sign in: run `/mcp`, pick th
 - [ ] `.claude/settings.json` with project permissions only; `.gitignore` for secrets and local data
 - [ ] Hooks from `hooks/` symlinked into `~/.claude/hooks` and registered in `~/.claude/settings.json`
 - [ ] `git config core.hooksPath githooks`, then `tests/run-all.sh` passes
-- [ ] `sonnet-reviewer` agent in `~/.claude/agents/`, checked with a real review from `claude -p`
+- [ ] Review through `superpowers:requesting-code-review` and the built-in `/code-review`, checked with a real review
 - [ ] `/retro` skill symlinked; `writing-for-agents` installed
 - [ ] OAuth MCP servers signed in via `/mcp`
 
@@ -139,7 +139,7 @@ Tools considered and skipped:
 |------|--------|
 | Ruflo / Claude-Flow | Superpowers stays the workflow layer. A full `init` adds 27 hooks, background workers, about 98 agents and `CLAUDE.md` edits, overlapping Superpowers and the global hooks, and the docs give no uninstall. |
 | Graphify | GitNexus already provides the code graph. Graphify also adds PreToolUse hooks on Read/Grep. |
-| CodeRabbit (CLI + plugin) | `/code-review` and `sonnet-reviewer` cover review. CodeRabbit needs an account and sends code to its servers. |
+| CodeRabbit (CLI + plugin) | `/code-review` and `superpowers:requesting-code-review` cover review. CodeRabbit needs an account and sends code to its servers. |
 | Chrome DevTools MCP | Playwright and Claude in Chrome already cover the browser. Usage statistics are on by default. |
 | Gemini MCP | Not installed, by decision. |
 

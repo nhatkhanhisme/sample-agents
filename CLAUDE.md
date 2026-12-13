@@ -9,7 +9,7 @@ Enable the pre-commit hook once per clone: `git config core.hooksPath githooks`.
 
 ## Hooks are live
 
-`hooks/*.sh` are meant to be symlinked into `~/.claude/hooks/`, so an edit here changes every Claude Code session on the machine at once. Run `tests/run-all.sh` after every hook edit, and get a review (for example the `sonnet-reviewer` agent) before committing a hook change.
+`hooks/*.sh` are meant to be symlinked into `~/.claude/hooks/`, so an edit here changes every Claude Code session on the machine at once. Run `tests/run-all.sh` after every hook edit, and get a review (`superpowers:requesting-code-review`, or the built-in `/code-review`) before committing a hook change.
 
 ## Secrets
 
